@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEO Digital Twin Earth - Real-time Monitoring</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-satellite"></i>
+                <h1>LEO Digital Twin Earth</h1>
+            </div>
+            <div class="status-indicators">
+                <div class="satellite-status">
+                    <i class="fas fa-circle" id="satellite-indicator"></i>
+                    <span id="satellite-count">12 Satellites Online</span>
+                </div>
+                <div class="last-update">
+                    Last Update: <span id="last-update-time">--:--</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard -->
+        <div class="dashboard">
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <!-- Coordinate input -->
+<div class="coord-input" style="display:flex; gap:8px; margin-bottom:12px">
+  <input id="lat" placeholder="Latitude" type="number" step="0.0001" style="width:140px">
+  <input id="lon" placeholder="Longitude" type="number" step="0.0001" style="width:140px">
+  <button id="runBtn"><i class="fas fa-play"></i> Run</button>
+  <button id="locBtn"><i class="fas fa-location-crosshairs"></i> Use My Location</button>
+  <button id="resetBtn" class="btn btn-sm">Reset</button>
+ 
+</label>
+
+</div>
+
+                <div class="monitoring-modes">
+                    <h3><i class="fas fa-eye"></i> Monitoring Modes</h3>
+                    <button class="mode-btn active" data-mode="wildfire">
+                        <i class="fas fa-fire"></i> Wildfire Risk
+                    </button>
+                    <button class="mode-btn" data-mode="flood">
+                        <i class="fas fa-tint"></i> Flood Monitoring
+                    </button>
+                    <button class="mode-btn" data-mode="crops">
+                        <i class="fas fa-seedling"></i> Crop Health
+                    </button>
+                </div>
+
+                <!-- Real-time Alerts -->
+                <div class="alerts-section">
+  <h3><i class="fas fa-exclamation-triangle"></i> Active Alerts</h3>
+  <div id="alerts-container"></div>
+</div>
+
+
+                <!-- Business Metrics -->
+                <div class="business-metrics">
+                    <h3><i class="fas fa-chart-line"></i> Impact Metrics</h3>
+                    <div class="metric-item">
+                        <div class="metric-value" id="annual-savings">$6.8B</div>
+                        <div class="metric-label">Annual Damage Prevention</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-value" id="incidents-prevented">247</div>
+                        <div class="metric-label">Incidents Prevented (YTD)</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-value" id="accuracy-rate">87%</div>
+                        <div class="metric-label">Prediction Accuracy</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map Container -->
+            <div class="map-container">
+                <div id="earth-map"></div>
+                <div class="map-controls">
+                    <button id="refresh-data"><i class="fas fa-sync-alt"></i> Refresh Data</button>
+                   <button id="ai-btn" class="toolbar-btn"><i class="fas fa-brain"></i> AI Predictions</button>
+                    <div id="kpi-strip" class="kpis">
+  <span>Area: <strong id="kpi-area">—</strong></span>
+  <span>Exposed Pop: <strong id="kpi-pop">—</strong></span>
+  <span>Assets: <strong id="kpi-assets">—</strong></span>
+  <span>Δ vs baseline: <strong id="kpi-delta">—</strong></span>
+</div>
+
+                </div>
+            </div>
+
+            <!-- Data Panel -->
+            <div class="data-panel">
+                <div class="panel-header">
+                    <h3 id="panel-title">Wildfire Risk Analysis</h3>
+                    <div class="confidence-score">
+                        Confidence: <span id="confidence-score">--</span>%
+                    </div>
+                </div>
+                
+                <div class="data-content">
+                    <div class="risk-indicator">
+                        <div class="risk-level" id="risk-level">MONITORING</div>
+                        <div class="risk-score" id="risk-score">--</div>
+                    </div>
+                    
+                    <div class="environmental-factors">
+                        <h4>Environmental Factors</h4>
+                        <div class="factor-grid">
+                            <div class="factor">
+                                <i class="fas fa-thermometer-half"></i>
+                                <span class="factor-label">Temperature</span>
+                                <span class="factor-value" id="temperature">--°C</span>
+                            </div>
+                            <div class="factor">
+                                <i class="fas fa-tint"></i>
+                                <span class="factor-label">Humidity</span>
+                                <span class="factor-value" id="humidity">--%</span>
+                            </div>
+                            <div class="factor">
+                                <i class="fas fa-wind"></i>
+                                <span class="factor-label">Wind Speed</span>
+                                <span class="factor-value" id="wind-speed">-- km/h</span>
+                            </div>
+                        </div>
+                    </div>
+
+                  <div class="prediction-timeline">
+  <h4>24-Hour Forecast</h4>
+  <div class="timeline-chart" id="timeline-chart">
+    <!-- Chart will be generated by JavaScript -->
+  </div>
+</div>
+
+<div class="panel-sections">
+  <div class="panel-section">
+    <h3>Spread Forecast</h3>
+    <button id="toggle-spread" class="btn btn-sm">Toggle Spread Cones</button>
+  </div>
+
+  <div class="panel-section">
+    <h3>Triage</h3>
+    <div id="triage-list" class="triage-list"></div>
+  </div>
+
+  <div class="panel-section">
+    <h3>Tasking</h3>
+    <div id="tasking-card" class="tasking-card">—</div>
+  </div>
+</div>
+<div id="what-if" class="card mb-2" style="margin-top:8px;">
+  <div class="card-body">
+    <div id="wf-controls">
+      <label>Horizon</label>
+      <select id="wf-horizon">
+        <option>1h</option><option selected>3h</option><option>6h</option><option>12h</option>
+      </select>
+      <label>Wind</label>
+      <input id="wf-wind" type="range" min="0" max="60" step="1" value="20">
+      <span id="wf-wind-val">20 km/h</span>
+      <label>Moisture</label>
+      <select id="wf-moisture"><option>dry</option><option selected>normal</option><option>wet</option></select>
+    </div>
+    <div id="fl-controls" data-mode="flood" style="display:none; margin-top:8px;">
+      <label>Return Period</label>
+      <select id="fl-rp">
+        <option>5</option><option selected>10</option><option>25</option><option>50</option>
+      </select>
+      <label>Tide Offset (m)</label>
+      <input id="fl-tide" type="range" min="-1.0" max="1.0" step="0.05" value="0.0">
+      <span id="fl-tide-val">0.00 m</span>
+    </div>
+  </div>
+</div>
+<div class="card mt-2">
+  <div class="card-header">Tasking</div>
+  <div class="card-body">
+    <button id="task-now" class="btn btn-primary btn-sm">Task Now</button>
+    <div style="margin-top:8px;">
+      <div>ID: <span id="task-id">—</span></div>
+      <div>Status: <span id="task-status">idle</span></div>
+      <div id="task-artifact" style="margin-top:6px;"></div>
+    </div>
+    <div style="margin-top:8px;">
+      <div>Recent</div>
+      <ul id="recent-tasks" style="margin:0; padding-left:18px;"></ul>
+    </div>
+  </div>
+</div>
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="data-sources">
+                    <strong>Data Sources:</strong> LEO Satellite Constellation • NASA Earth Data • ESA Copernicus • NOAA Weather
+                </div>
+                <div class="update-frequency">
+                    Real-time updates every 15 seconds
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+ <!-- Scripts -->
+  <!-- AI Prediction Modal (place before scripts) -->
+  <div id="aiModal" class="modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:5000;">
+    <div style="width:420px; max-width:95vw; margin:8vh auto; background:#121a24; border:1px solid #223044; border-radius:10px; color:#e5eef8;">
+      <div style="padding:14px 16px; border-bottom:1px solid #223044; display:flex; justify-content:space-between; align-items:center;">
+        <div style="font-weight:600;">AI Prediction — <span id="aiMode">—</span></div>
+        <button id="aiClose" class="btn-ghost">Close</button>
+      </div>
+      <div style="padding:16px;">
+        <div style="display:flex; gap:16px; align-items:center;">
+          <div id="aiScore" class="ai-score">—</div>
+          <div>
+            <div id="aiLabel" class="ai-chip">—</div>
+            <div class="ai-sub">Confidence: <span id="aiConf">—</span></div>
+            <div class="ai-bar"><div id="aiBar"></div></div>
+          </div>
+        </div>
+        <div id="aiReason" class="ai-reason">—</div>
+        <div class="ai-factors">
+          <div class="ai-factors-title">Top Factors</div>
+          <ul id="aiFactors" class="ai-list"></ul>
+        </div>
+        <div class="ai-actions">
+          <button id="aiAddMarker" class="btn-primary">Add Marker</button>
+          <button id="aiCopy" class="btn-ghost">Copy JSON</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts (keep after modal) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>window.API_BASE='https://leo-digital-twin-backend.onrender.com/api';</script>
+</body>
+  <script src="js/map.js"></script>
+  <script src="js/predictions.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js?v=5"></script>
+  <script src="js/ai.js"></script>
+  
+</html>
+
+
+</body>
+</html>

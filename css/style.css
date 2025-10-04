@@ -1,0 +1,504 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f1419 0%, #1a2332 100%);
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+.app-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header Styles */
+.header {
+    background: rgba(15, 20, 25, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #2a3441;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo i {
+    font-size: 2rem;
+    color: #4fc3f7;
+    animation: pulse 2s infinite;
+}
+
+.alert { display:flex; gap:12px; align-items:flex-start; padding:10px; border-radius:8px; margin-bottom:8px }
+.alert i { margin-top:3px }
+.alert.high-risk { background:#3d0e0e; color:#ffb3b3; border:1px solid #a33 }
+.alert.med-risk { background:#2e240f; color:#ffd27a; border:1px solid #b58a00 }
+.alert.flood-risk { background:#0e263d; color:#add8ff; border:1px solid #2b79c2 }
+.alert.crop-risk { background:#0f2e1a; color:#b6f2c8; border:1px solid #2c8c56 }
+.coord-input input { background:#0a0f14; color:#e6f1ff; border:1px solid #2a3a4a; padding:6px 8px; border-radius:6px }
+.coord-input button { padding:6px 10px }
+
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.logo h1 {
+  font-size: 1.5rem;
+  font-weight: 300;
+  background: linear-gradient(45deg, #4fc3f7, #29b6f6);
+  background-clip: text;              /* standard */
+  -webkit-background-clip: text;      /* vendor */
+  color: transparent;                  /* standard fallback */
+  -webkit-text-fill-color: transparent;/* vendor */
+}
+
+
+.status-indicators {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.satellite-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#satellite-indicator {
+    color: #4caf50;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Dashboard Layout */
+.dashboard {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 300px 1fr 350px;
+    gap: 1rem;
+    padding: 1rem;
+    height: calc(100vh - 140px);
+}
+
+/* allow right grid column to let its child scroll */
+.dashboard > :nth-child(3) {
+  min-height: 0;
+  overflow: hidden;
+}
+
+
+/* Control Panel */
+.control-panel {
+    background: rgba(26, 35, 50, 0.8);
+    border-radius: 12px;
+    border: 1px solid #2a3441;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    overflow-y: auto;
+}
+
+.monitoring-modes h3 {
+    margin-bottom: 1rem;
+    color: #4fc3f7;
+    font-weight: 500;
+}
+
+.mode-btn {
+    width: 100%;
+    background: rgba(79, 195, 247, 0.1);
+    border: 1px solid rgba(79, 195, 247, 0.3);
+    color: #ffffff;
+    padding: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.mode-btn:hover {
+    background: rgba(79, 195, 247, 0.2);
+    border-color: #4fc3f7;
+    transform: translateY(-2px);
+}
+
+.mode-btn.active {
+    background: rgba(79, 195, 247, 0.3);
+    border-color: #4fc3f7;
+    box-shadow: 0 4px 12px rgba(79, 195, 247, 0.3);
+}
+
+/* Alerts Section */
+.alerts-section h3 {
+    margin-bottom: 1rem;
+    color: #ff9800;
+    font-weight: 500;
+}
+
+.alert {
+    background: rgba(255, 152, 0, 0.1);
+    border: 1px solid rgba(255, 152, 0, 0.3);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.alert.high-risk {
+    background: rgba(244, 67, 54, 0.1);
+    border-color: rgba(244, 67, 54, 0.3);
+}
+
+.alert i {
+    font-size: 1.2rem;
+    color: #ff9800;
+}
+
+.alert.high-risk i {
+    color: #f44336;
+}
+
+/* Business Metrics */
+.business-metrics h3 {
+    margin-bottom: 1rem;
+    color: #4caf50;
+    font-weight: 500;
+}
+
+.metric-item {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: rgba(76, 175, 80, 0.1);
+    border-radius: 8px;
+    border: 1px solid rgba(76, 175, 80, 0.2);
+}
+
+.metric-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #4caf50;
+    margin-bottom: 0.5rem;
+}
+
+.metric-label {
+    font-size: 0.9rem;
+    color: #b0bec5;
+}
+
+/* Map Container */
+.map-container {
+    position: relative;
+    background: rgba(26, 35, 50, 0.8);
+    border-radius: 12px;
+    border: 1px solid #2a3441;
+    overflow: hidden;
+}
+
+#earth-map {
+    height: 100%;
+    width: 100%;
+}
+
+.map-controls {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: flex;
+    gap: 0.5rem;
+    z-index: 1000;
+}
+
+.map-controls button {
+    background: rgba(15, 20, 25, 0.9);
+    border: 1px solid #4fc3f7;
+    color: #4fc3f7;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.map-controls button:hover {
+    background: #4fc3f7;
+    color: #0f1419;
+}
+
+/* Data Panel */
+.data-panel {
+    background: rgba(26, 35, 50, 0.8);
+    border-radius: 12px;
+    border: 1px solid #2a3441;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-height: 0;         
+    overflow-y: auto; 
+}
+
+/* DEBUG: visualize which element is overflowing */
+.data-panel, .prediction-timeline, .panel-sections {
+  outline: 1px solid rgba(79,195,247,0.35);
+}
+
+
+/* these are the immediate flex children inside .data-panel */
+.panel-header,
+.risk-indicator,
+.environmental-factors,
+.prediction-timeline,
+.panel-sections {
+  min-height: 0;          /* critical for flex children in column layouts */
+  flex: 0 1 auto;         /* let them size naturally and shrink if needed */
+}
+
+
+.panel-header h3 {
+    color: #4fc3f7;
+    font-weight: 500;
+}
+
+.confidence-score {
+    background: rgba(76, 175, 80, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: #4caf50;
+}
+
+.risk-indicator {
+    text-align: center;
+    padding: 2rem;
+    background: rgba(79, 195, 247, 0.1);
+    border-radius: 12px;
+    border: 2px solid rgba(79, 195, 247, 0.3);
+}
+
+.risk-level {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: #4fc3f7;
+}
+
+.risk-score {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+/* Environmental Factors */
+.environmental-factors h4 { margin-bottom: 1rem; color: #b0bec5; }
+.environmental-factors { margin-bottom: 12px; }          /* ensures gap before forecast */
+.factor-grid { display: grid; gap: 1rem; }
+.factor { 
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.75rem; background: rgba(79,195,247,0.05);
+  border-radius: 8px; border: 1px solid rgba(79,195,247,0.1);
+}
+.factor i { color: #4fc3f7; width: 20px; }
+.factor-label { flex: 1; margin-left: 0.5rem; }
+.factor-value { font-weight: bold; color: #ffffff; }
+/* optional extra gap after the last row if cards look too tight */
+.environmental-factors .factor:last-child { margin-bottom: 4px; }
+
+/* Timeline Chart */
+.prediction-timeline h4 {
+    margin-bottom: 1rem;
+    color: #b0bec5;
+}
+
+.timeline-chart {
+    height: 120px;
+    background: rgba(79, 195, 247, 0.05);
+    border-radius: 8px;
+    border: 1px solid rgba(79, 195, 247, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #b0bec5;
+    font-style: italic;
+}
+
+/* lock sizes to prevent overlap */
+.prediction-timeline { flex: 0 0 auto; min-height: 0; }
+.timeline-chart     { flex: 0 0 120px; min-height: 0; }
+.panel-sections     { flex: 0 0 auto; min-height: 0; }
+
+
+/* spacing and card visuals */
+.environmental-factors { margin-bottom: 12px; padding-bottom: 14px;  }  /* NEW to separate groups */
+
+/* ONLY the overlap fixes below — everything else stays exactly the same */
+
+/* Environmental Factors: add internal breathing room so last row doesn't touch forecast */
+.environmental-factors { margin-bottom: 12px; padding-bottom: 14px; }
+
+/* Forecast: add a small spacer above to avoid border-on-border fusion */
+.prediction-timeline::before {
+  content: "";
+  display: block;
+  height: 6px;
+}
+
+/* Keep existing forecast top separator as-is */
+.prediction-timeline { margin-top: 12px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.06); }
+
+.timeline-chart { width: 100%; height: 120px; overflow: hidden; flex-shrink: 0;
+                  background: rgba(79,195,247,0.05); border: 1px solid rgba(79,195,247,0.1); border-radius: 8px; }
+
+.panel-sections { display: flex; flex-direction: column; gap: 12px; margin: 12px 0; flex-shrink: 0; }
+.panel-section  { border: 1px solid #1e2a38; border-radius: 8px; padding: 10px 12px; background: rgba(10,16,24,0.4); }
+
+
+/* Footer */
+.footer {
+    background: rgba(15, 20, 25, 0.95);
+    border-top: 1px solid #2a3441;
+    padding: 1rem 2rem;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #b0bec5;
+}
+
+/* Risk Level Colors */
+.risk-level.high { color: #f44336; }
+.risk-level.medium { color: #ff9800; }
+.risk-level.low { color: #4caf50; }
+
+.triage-list { display:flex; flex-direction:column; gap:6px; }
+.triage-item { padding:8px; border:1px solid #ddd; border-radius:6px; cursor:pointer; }
+.triage-item:hover { background:#fafafa; }
+.t-head { display:flex; justify-content:space-between; font-weight:600; }
+.t-tags { color:#666; font-size:12px; margin-top:2px; }
+.tasking-card { border:1px solid #ddd; border-radius:6px; padding:8px; }
+.tasking-line { display:flex; gap:6px; font-size:13px; }
+.tasking-line span { color:#666; width:80px; display:inline-block; }
+.tasking-note { margin-top:6px; font-size:12px; color:#444; }
+
+/* Ensure timeline gets its own block with spacing */
+.prediction-timeline {
+  margin-top: 12px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.timeline-chart {
+  width: 100%;
+  height: 120px;         /* adjust as needed */
+  overflow: hidden;
+}
+
+/* Stack custom sections below timeline */
+.panel-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+.panel-section {
+  border: 1px solid #1e2a38;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: rgba(10, 16, 24, 0.4);
+}
+.panel-section h3 {
+  margin: 0 0 8px 0;
+  font-size: 0.95rem;
+}
+
+/* Keep small button inline and contained */
+.panel-section .btn.btn-sm,
+#toggle-spread.btn.btn-sm {
+  font-size: 0.85rem;
+  padding: 6px 10px;
+  display: inline-block;
+}
+
+#resetOnLoad { accent-color: #4fc3f7; }
+
+
+/* frontend/css/style.css additions */
+.triage-list .bar { position: relative; height: 8px; background:#1d2836; border-radius: 6px; overflow:hidden; }
+.triage-list .bar::after { content:""; position:absolute; left:0; top:0; bottom:0; width: calc(var(--pct, 0) * 1%); background:#00c853; }
+.triage-list .val { min-width: 32px; text-align: right; }
+
+
+/* Lists/cards spacing */
+.triage-list { display:flex; flex-direction:column; gap:6px; }
+.tasking-card { border:1px solid #2b3a4d; border-radius:6px; padding:8px; }
+
+.ai-btn.loading { opacity:.6; pointer-events:none; }
+.ai-bar.loading > #aiBar { animation: load 1.2s linear infinite; }
+@keyframes load { 0%{width:0%} 100%{width:100%} }
+
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr auto;
+        height: auto;
+    }
+    
+    .control-panel {
+        order: 1;
+    }
+    
+    .map-container {
+        order: 2;
+        height: 400px;
+    }
+    
+    .data-panel {
+        order: 3;
+    }
+}
+
+/* Loading Animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(79, 195, 247, 0.3);
+    border-radius: 50%;
+    border-top-color: #4fc3f7;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
